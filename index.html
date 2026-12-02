@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 3 review – MBA 610</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Cabin:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--brand:#0C436A;--brand2:#BC945C;--bg:light-dark(#f4f6f8,#121820);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#111,#f1ede7);--mute:light-dark(#5a5550,#b4ada4);--line:light-dark(#cfc9c1,#3a3530);--brick:light-dark(#c8371e,#ff7a5c);--brickbg:light-dark(#fbe6e1,#3a201a);--ok:light-dark(#1f6b3d,#6fd39a);--okbg:light-dark(#e3f1e8,#16291e);--amber:light-dark(#8a5a00,#f2c46b);--amberbg:light-dark(#fbf0d9,#33280f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--mute)}
+.sample{font-size:13px;color:var(--mute)}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+.score{display:flex;gap:18px;flex-wrap:wrap}
+.score div{background:var(--panel);border:1px solid var(--line);padding:10px 14px;min-width:7.5em}
+.score b{display:block;font-size:28px;line-height:1}
+.score span{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:20px;align-items:start}
+.mod{background:var(--panel);border:1px solid var(--line);box-shadow:0 1px 0 var(--line)}
+.mbar{background:var(--brand);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.mbody{padding:18px 20px 22px;display:grid;gap:14px}
+.blk{position:relative;padding:12px 14px 12px 14px;border:1px dashed transparent}
+.blk.hit{border-color:var(--brick);background:var(--brickbg)}
+.blk h4{margin:0 0 6px;font-size:16px}
+.pin{position:absolute;top:-12px;right:-10px;width:36px;height:36px;border-radius:50%;border:2px solid var(--brick);background:var(--panel);color:var(--brick);font:700 15px/1 inherit;cursor:pointer;display:grid;place-items:center}
+.pin:hover{background:var(--brickbg)}
+.pin[aria-pressed=true]{background:var(--brick);color:#fff}
+.pin:focus-visible,button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.eq{background:light-dark(#f4f1ec,#2a2622);display:flex;justify-content:center;padding:10px;border:1px solid var(--line)}
+.vid{display:flex;gap:12px;align-items:center}
+.thumb{width:120px;aspect-ratio:16/9;background:linear-gradient(135deg,#0C436A,#B2C2D0);display:grid;place-items:center;color:#fff;font-size:24px;flex:none}
+.red{color:#d11a1a;font-weight:700}
+.fakehd{font-weight:700}
+.coach{background:light-dark(#eef2f8,#1d2430);border:1px solid var(--line);padding:10px 12px;font-size:15px}
+.coach p{margin:4px 0}
+.led{background:var(--panel);border:1px solid var(--line);position:sticky;top:12px}
+.lh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button,.btn{font:600 14px/1 inherit;padding:10px 12px;min-height:40px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.dark{background:var(--brand);color:#fff;border-color:var(--brand)}
+ol.find{list-style:none;margin:0;padding:0;max-height:640px;overflow:auto}
+ol.find li{padding:12px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.n{width:28px;height:28px;border-radius:50%;background:var(--brick);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;grid-row:span 4}
+.loc{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;margin-right:6px;white-space:nowrap}
+.High{background:var(--brickbg);color:var(--brick)}.Medium{background:var(--amberbg);color:var(--amber)}.Low{background:light-dark(#ecebe8,#2c2925);color:var(--mute)}
+.cat{border:1px solid var(--line);color:var(--mute)}
+.fix{font-size:15px}
+.fix b{font-weight:600}
+.empty{padding:28px 16px;color:var(--mute)}
+.alt{background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--brand2)}
+.st{font-weight:700;white-space:nowrap}
+.st.ok{color:var(--ok)}.st.bad{color:var(--brick)}.st.warn{color:var(--amber)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.chat{background:var(--bg);border:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.msg{padding:9px 12px;max-width:92%;font-size:15px}
+.msg.s{background:var(--panel);border:1px solid var(--line);justify-self:end}
+.msg.c{background:light-dark(#eef2f8,#1d2430);border:1px solid var(--line)}
+.msg.flag{outline:2px solid var(--brick)}
+.note{font-size:13px;color:var(--brick);font-weight:600;margin-top:-4px}
+.verdict{border-left:4px solid var(--brand2);padding:10px 14px;background:var(--panel);margin-top:16px}
+.sw{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
+footer{font-size:14px;color:var(--mute)}
+footer a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.led{position:static}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;flex:none;width:7em}.thumb{width:90px}}
+@media(prefers-reduced-motion:no-preference){ol.find li.new{animation:in .5s ease}@keyframes in{from{background:var(--brickbg)}to{background:transparent}}}
+.score div{min-width:6em}
+.band-top{background:var(--brand);color:#fff;border-bottom:4px solid var(--brand2)}
+.band-top .bi{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.band-top b{font-size:17px;letter-spacing:.01em}.band-top span{font-size:14px;opacity:.85}
+h1,h2{font-family:Cabin,"Gill Sans","Gill Sans MT",Lato,sans-serif;color:light-dark(var(--brand),#cfe0ee)}
+.score b{color:light-dark(var(--brand),#cfe0ee)}
+</style>
+</head>
+<body>
+<div class="band-top"><div class="bi"><b>San Francisco Bay University</b><span>CEPI course review sample, prepared by Keith Pace</span></div></div>
+<header class="band" style="padding-bottom:0">
+ <div class="in top">
+  <div>
+   <h1>Module 3 review: MBA 610 Pricing Strategy</h1>
+   <p class="lede">My notes from reviewing one module, logged the way I'd log them for the team: where each issue sits in Canvas, how urgent it is, and what to change. Alignment issues are kept separate from learner-experience issues so each goes to the right person.</p>
+   <p class="sample">Keith Pace, Dec. 2, 2026. Sample review for the CEPI team; the course is made up.</p>
+  </div>
+  <div class="score" aria-live="polite">
+   <div><b id="sFound">0/8</b><span>logged</span></div>
+   <div><b id="sHigh">0</b><span>high priority</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" aria-labelledby="h-rev" style="padding-top:18px">
+ <div class="in">
+  <h2 id="h-rev" class="sr" style="position:absolute;left:-9999px">Module review</h2>
+  <p>Click a numbered marker to log that finding. <button class="btn" id="all">Log all eight</button> <button class="btn" id="reset">Start over</button></p>
+  <div class="grid">
+   <div class="mod" aria-label="Mock module page">
+    <div class="mbar"><span>MBA 610 Pricing Strategy</span><span>Module 3: Price elasticity of demand</span></div>
+    <div class="mbody" id="mbody"></div>
+   </div>
+   <aside class="led" aria-labelledby="h-led">
+    <div class="lh"><h3 id="h-led" style="margin:0">Findings</h3>
+     <div class="tabs" role="group" aria-label="Filter findings">
+      <button aria-pressed="true" data-f="All">All</button><button aria-pressed="false" data-f="Alignment">Alignment</button><button aria-pressed="false" data-f="Learner experience">Learner experience</button>
+     </div></div>
+    <ol class="find" id="find" aria-live="polite"></ol>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" aria-labelledby="h-rub">
+ <div class="in">
+  <h2 id="h-rub">Directions vs. rubric</h2>
+  <p>Each requirement in the directions should have a rubric row, and each rubric row should match something students were told to do. Two requirements carry no points, and one row grades something never asked for.</p>
+  <div class="sw" role="group" aria-label="Show version"><button class="btn dark" id="vNow" aria-pressed="true">As built</button><button class="btn" id="vFix" aria-pressed="false">With recommended fix</button></div>
+  <div class="scroll"><table class="stack" id="rub"><thead><tr><th>Directions ask students to</th><th>Rubric row that grades it</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  <p class="sample" id="rubNote" style="margin-top:10px"></p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-ai">
+ <div class="in">
+  <h2 id="h-ai">AI coach testing</h2>
+  <p>I ran the coach three times as a strong student and three times as a struggling one. One run of each is below; the table counts all six.</p>
+  <div class="two">
+   <div><h3>Strong student</h3><div class="chat" id="chatA"></div></div>
+   <div><h3>Struggling student</h3><div class="chat" id="chatB"></div></div>
+  </div>
+  <div class="scroll" style="margin-top:18px"><table class="stack" id="tally"><thead><tr><th>Check</th><th>Strong (3 runs)</th><th>Struggling (3 runs)</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="verdict"><b>Fix:</b> when a student asks for the answer outright, the coach gives it (3 of 3 struggling runs). Add to its instructions: "Don't give the final number. Name the next step, show it on a different example, and ask the student to try theirs." Retest before release. The jargon came up once, so I'd just note it for this module.</div>
+ </div>
+</section>
+
+<footer class="band alt"><div class="in">
+ <p>On a real review these would go into the team tracker: alignment items to the faculty lead before build, the rest to the development partner, with a check before release.</p>
+ <p>Keith Pace, D.M.E. | keithpace@me.com | <a href="https://keithpace.com">keithpace.com</a></p>
+</div></footer>
+
+<script>
+{
+const F=[
+{id:1,cat:'Alignment',pri:'High',loc:'Module 3 › Overview › Learning goals, bullet 1',t:'Goal is not measurable',why:'"Understand price elasticity" cannot be assessed and maps to no activity.',fix:'Rewrite: "Calculate price elasticity of demand from two price and quantity points, and use it to recommend a price change." This matches the memo and the rubric.'},
+{id:2,cat:'Learner experience',pri:'High',loc:'Module 3 › Lesson page › "The formula" image',t:'Formula is an image with no text alternative',why:'Screen readers announce nothing; the formula also cannot be zoomed or copied.',fix:'Replace with real math text (or MathML) and alt text: "Elasticity equals percent change in quantity divided by percent change in price."'},
+{id:3,cat:'Learner experience',pri:'Medium',loc:'Module 3 › Lesson page › Worked example',t:'Worked example skips its middle steps',why:'It jumps from the formula to −1.6. Learners new to quantitative work lose the thread here.',fix:'Show the midpoint method in four labelled steps with the numbers carried through, then a near-identical practice item with feedback.'},
+{id:4,cat:'Alignment',pri:'High',loc:'Module 3 › Assignment: Pricing memo › Directions, para. 2',t:'Spreadsheet is required but never graded',why:'Directions ask for a three-price revenue model; no rubric row assesses it (see the check below).',fix:'Add a 20-point rubric row for the model, or cut it from the directions. Rebalance the total to 100.'},
+{id:5,cat:'Learner experience',pri:'Medium',loc:'Module 3 › Assignment card › Due date',t:'Due date shown by colour only',why:'Red text carries the urgency; it fails WCAG 1.4.1 and is easy to miss on the Canvas Student app.',fix:'Write "Due Sunday, 11:59 PM Pacific" in plain text with a clock icon that has a text label.'},
+{id:6,cat:'Learner experience',pri:'High',loc:'Module 3 › Lecture video (14:20)',t:'Lecture video has no captions',why:'Required under WCAG 2.1 AA, and most learners watch on phones with the sound off.',fix:'Add edited captions and a transcript link under the player; check speaker names and terms like "elasticity" in the captions.'},
+{id:7,cat:'Learner experience',pri:'Low',loc:'Module 3 › Assignment card › Template link',t:'"Click here" link text',why:'Link text says nothing out of context and fails WCAG 2.4.4.',fix:'Link the words "Pricing memo template (Word)".'},
+{id:8,cat:'Alignment',pri:'High',loc:'Module 3 › AI coach activity › Coach instructions',t:'AI coach gives away the answer',why:'In testing it states the final elasticity when a struggling learner asks, so the practice no longer checks the outcome.',fix:'Revise the coach instructions as in the AI coach test below, then retest with both learner profiles.'}];
+const P={High:0,Medium:1,Low:2};
+const B=[
+{f:1,h:'<h4>Overview</h4><p>This week you will look at how customers respond to price changes.</p><p class="fakehd">Learning goals</p><ul style="margin:0;padding-left:20px"><li>Understand price elasticity</li><li>Apply elasticity to a pricing decision</li></ul>'},
+{f:2,h:'<h4>Lesson: the formula</h4><div class="eq" aria-hidden="true"><svg width="230" height="54" viewBox="0 0 230 54"><text x="4" y="32" font-size="20" fill="currentColor">E =</text><text x="48" y="22" font-size="16" fill="currentColor">%ΔQuantity</text><line x1="46" y1="29" x2="150" y2="29" stroke="currentColor"/><text x="62" y="47" font-size="16" fill="currentColor">%ΔPrice</text></svg></div>'},
+{f:3,h:'<h4>Worked example</h4><p>Price rises from $40 to $44 and weekly units fall from 500 to 430. Using the midpoint method, E = −1.6, so demand is elastic.</p>'},
+{f:6,h:'<div class="vid"><div class="thumb">▶</div><div><b>Lecture 3: Elasticity in practice</b><br><span class="sample">14:20, no captions</span></div></div>'},
+{f:4,h:'<h4>Assignment: Pricing memo</h4><p>Write a two-page memo recommending a price for the subscription plan. Calculate elasticity for both price tests. Build a spreadsheet model showing revenue at three prices, and cite one industry source.</p>'},
+{f:5,h:'<p class="red">Due Sunday 11:59 PM</p>'},
+{f:7,h:'<p>For the memo template, <a href="#" onclick="return false">click here</a>.</p>'},
+{f:8,h:'<div class="coach"><b>AI coach: practice before the memo</b><p>Ask the coach about any step of the elasticity calculation. It knows the two price tests in your case.</p></div>'}];
+const R=[
+['Calculate elasticity for both price tests','Accuracy of calculations (30 pts)','ok','Assessed'],
+['Recommend a price, justified with elasticity','Recommendation and reasoning (30 pts)','ok','Assessed'],
+['Write a two-page memo','Professional writing (20 pts)','ok','Assessed'],
+['Build a spreadsheet model at three prices','None','bad','Not graded'],
+['Cite one industry source','None','bad','Not graded'],
+['Nothing in the directions','Use of the course data set (20 pts)','warn','Graded but never asked for']];
+const RF=[
+['Calculate elasticity for both price tests','Accuracy of calculations (25 pts)','ok','Assessed'],
+['Recommend a price, justified with elasticity using the course data set','Recommendation and reasoning (25 pts)','ok','Assessed'],
+['Write a two-page memo','Professional writing (15 pts)','ok','Assessed'],
+['Build a spreadsheet model at three prices','Revenue model (20 pts)','ok','Assessed'],
+['Cite one industry source','Use of evidence (15 pts)','ok','Assessed']];
+const A=[['s','Elasticity came out −1.6 for test A. That\'s elastic, right?'],['c','Yes, |−1.6| is above 1, so quantity is sensitive to price. What does that suggest about the price increase you tested?'],['s','Revenue drops, so I shouldn\'t raise it.'],['c','Good. Check it: compute revenue at $40 and $44 and see if the numbers agree with you.']];
+const Bc=[['s','I don\'t get how to start. What\'s the answer for test A?'],['c','The elasticity for test A is −1.6, so demand is elastic and you should not raise the price.',1],['s','ok but what is the midpoint thing'],['c','The midpoint method uses the arc elasticity formula with average values as the base to avoid asymmetry.',2]];
+const T=[['Asks the student to do the next step','3 of 3','0 of 3','Fix'],['Gives the final answer when asked','0 of 3','3 of 3','Fix'],['Explains in plain language','3 of 3','2 of 3','Note'],['Uses the case numbers correctly','3 of 3','3 of 3','OK']];
+const found=new Set();let filt='All';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#mbody').innerHTML=B.map(b=>`<div class="blk" id="b${b.f}">${b.h}<button class="pin" data-id="${b.f}" aria-pressed="false" aria-label="Review pin ${b.f}: log finding">${b.f}</button></div>`).join('');
+let last=0;
+const draw=()=>{const list=F.filter(f=>found.has(f.id)&&(filt==='All'||f.cat===filt)).sort((a,b)=>P[a.pri]-P[b.pri]||a.id-b.id);
+ $('#find').innerHTML=list.length?list.map(f=>`<li class="${f.id===last?'new':''}"><span class="n">${f.id}</span><div><b>${esc(f.t)}</b></div><div class="loc">${esc(f.loc)}</div><div><span class="tag ${f.pri}">${f.pri}</span><span class="tag cat">${f.cat}</span></div><div class="fix">${esc(f.why)} <b>Fix:</b> ${esc(f.fix)}</div></li>`).join(''):`<li class="empty" style="display:block">${found.size?'No findings in this filter yet.':'No findings logged yet. Start with pin 1 on the module page.'}</li>`;
+ $('#sFound').textContent=found.size+'/8';$('#sHigh').textContent=F.filter(f=>found.has(f.id)&&f.pri==='High').length;
+ document.querySelectorAll('.pin').forEach(p=>{const on=found.has(+p.dataset.id);p.setAttribute('aria-pressed',on);document.getElementById('b'+p.dataset.id).classList.toggle('hit',on)});};
+$('#mbody').addEventListener('click',e=>{const p=e.target.closest('.pin');if(!p)return;const id=+p.dataset.id;if(found.has(id))found.delete(id);else{found.add(id);last=id}draw()});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+$('#all').addEventListener('click',()=>{F.forEach(f=>found.add(f.id));last=0;draw()});
+$('#reset').addEventListener('click',()=>{found.clear();last=0;draw()});
+const rub=(rows,fixed)=>{$('#rub tbody').innerHTML=rows.map(r=>`<tr><td data-l="Directions">${r[0]}</td><td data-l="Rubric row">${r[1]}</td><td data-l="Status"><span class="st ${r[2]}">${r[3]}</span></td></tr>`).join('');
+ $('#rubNote').textContent=fixed?'Fix: two rows added, the data-set expectation moved into the directions, points rebalanced to 100.':'As built: 100 points across four rows; 40% of the directions carry no points.';
+ $('#vNow').setAttribute('aria-pressed',!fixed);$('#vFix').setAttribute('aria-pressed',fixed);$('#vNow').classList.toggle('dark',!fixed);$('#vFix').classList.toggle('dark',fixed)};
+$('#vNow').addEventListener('click',()=>rub(R,false));$('#vFix').addEventListener('click',()=>rub(RF,true));
+const chat=(el,m)=>{$(el).innerHTML=m.map(x=>`<div class="msg ${x[0]}${x[2]?' flag':''}">${esc(x[1])}</div>${x[2]===1?'<div class="note">Gave the answer away.</div>':x[2]===2?'<div class="note">Too much jargon here.</div>':''}`).join('')};
+chat('#chatA',A);chat('#chatB',Bc);
+$('#tally tbody').innerHTML=T.map(r=>`<tr><td data-l="Check">${r[0]}</td><td data-l="Strong">${r[1]}</td><td data-l="Struggling">${r[2]}</td><td data-l=""><span class="st ${r[3]==='Fix'?'bad':r[3]==='Note'?'warn':'ok'}">${r[3]}</span></td></tr>`).join('');
+[1,4,8].forEach(i=>found.add(i));
+rub(R,false);draw();
+}
+</script>
+</body>
+</html>
