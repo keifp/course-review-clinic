@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBA 610 course scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Cabin:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--brand:#0C436A;--brand2:#BC945C;--bg:light-dark(#f4f6f8,#121820);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#111,#f1ede7);--mute:light-dark(#5a5550,#b4ada4);--line:light-dark(#cfc9c1,#3a3530);--brick:light-dark(#c8371e,#ff7a5c);--brickbg:light-dark(#fbe6e1,#3a201a);--ok:light-dark(#1f6b3d,#6fd39a);--okbg:light-dark(#e3f1e8,#16291e);--amber:light-dark(#8a5a00,#f2c46b);--amberbg:light-dark(#fbf0d9,#33280f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px;color:var(--mute)}
+.sample{font-size:13px;color:var(--mute)}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+.score{display:flex;gap:18px;flex-wrap:wrap}
+.score div{background:var(--panel);border:1px solid var(--line);padding:10px 14px;min-width:7.5em}
+.score b{display:block;font-size:28px;line-height:1}
+.score span{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:20px;align-items:start}
+.mod{background:var(--panel);border:1px solid var(--line);box-shadow:0 1px 0 var(--line)}
+.mbar{background:var(--brand);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.mbody{padding:18px 20px 22px;display:grid;gap:14px}
+.blk{position:relative;padding:12px 14px 12px 14px;border:1px dashed transparent}
+.blk.hit{border-color:var(--brick);background:var(--brickbg)}
+.blk h4{margin:0 0 6px;font-size:16px}
+.pin{position:absolute;top:-12px;right:-10px;width:36px;height:36px;border-radius:50%;border:2px solid var(--brick);background:var(--panel);color:var(--brick);font:700 15px/1 inherit;cursor:pointer;display:grid;place-items:center}
+.pin:hover{background:var(--brickbg)}
+.pin[aria-pressed=true]{background:var(--brick);color:#fff}
+.pin:focus-visible,button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.eq{background:light-dark(#f4f1ec,#2a2622);display:flex;justify-content:center;padding:10px;border:1px solid var(--line)}
+.vid{display:flex;gap:12px;align-items:center}
+.thumb{width:120px;aspect-ratio:16/9;background:linear-gradient(135deg,#0C436A,#B2C2D0);display:grid;place-items:center;color:#fff;font-size:24px;flex:none}
+.red{color:#d11a1a;font-weight:700}
+.fakehd{font-weight:700}
+.coach{background:light-dark(#eef2f8,#1d2430);border:1px solid var(--line);padding:10px 12px;font-size:15px}
+.coach p{margin:4px 0}
+.led{background:var(--panel);border:1px solid var(--line);position:sticky;top:12px}
+.lh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button,.btn{font:600 14px/1 inherit;padding:10px 12px;min-height:40px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.dark{background:var(--brand);color:#fff;border-color:var(--brand)}
+ol.find{list-style:none;margin:0;padding:0;max-height:640px;overflow:auto}
+ol.find li{padding:12px 16px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.n{width:28px;height:28px;border-radius:50%;background:var(--brick);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;grid-row:span 4}
+.loc{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;margin-right:6px;white-space:nowrap}
+.High{background:var(--brickbg);color:var(--brick)}.Medium{background:var(--amberbg);color:var(--amber)}.Low{background:light-dark(#ecebe8,#2c2925);color:var(--mute)}
+.cat{border:1px solid var(--line);color:var(--mute)}
+.fix{font-size:15px}
+.fix b{font-weight:600}
+.empty{padding:28px 16px;color:var(--mute)}
+.alt{background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--brand2)}
+.st{font-weight:700;white-space:nowrap}
+.st.ok{color:var(--ok)}.st.bad{color:var(--brick)}.st.warn{color:var(--amber)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.chat{background:var(--bg);border:1px solid var(--line);padding:14px;display:grid;gap:10px}
+.msg{padding:9px 12px;max-width:92%;font-size:15px}
+.msg.s{background:var(--panel);border:1px solid var(--line);justify-self:end}
+.msg.c{background:light-dark(#eef2f8,#1d2430);border:1px solid var(--line)}
+.msg.flag{outline:2px solid var(--brick)}
+.note{font-size:13px;color:var(--brick);font-weight:600;margin-top:-4px}
+.verdict{border-left:4px solid var(--brand2);padding:10px 14px;background:var(--panel);margin-top:16px}
+.sw{display:flex;gap:6px;margin:10px 0 12px;flex-wrap:wrap}
+footer{font-size:14px;color:var(--mute)}
+footer a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.led{position:static}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px;flex:none;width:7em}.thumb{width:90px}}
+@media(prefers-reduced-motion:no-preference){ol.find li.new{animation:in .5s ease}@keyframes in{from{background:var(--brickbg)}to{background:transparent}}}
+.score div{min-width:6em}
+.band-top{background:var(--brand);color:#fff;border-bottom:4px solid var(--brand2)}
+.band-top .bi{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.band-top b{font-size:17px;letter-spacing:.01em}.band-top span{font-size:14px;opacity:.85}
+h1,h2{font-family:Cabin,"Gill Sans","Gill Sans MT",Lato,sans-serif;color:light-dark(var(--brand),#cfe0ee)}
+.score b{color:light-dark(var(--brand),#cfe0ee)}
+.heat{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.heat th,.heat td{border:1px solid var(--line);padding:0;text-align:center}
+.heat thead th{padding:8px 6px;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--brand2);background:var(--panel)}
+.heat tbody th{padding:8px 10px;text-align:left;background:var(--panel);font-weight:700;white-space:nowrap}
+.hc{all:unset;box-sizing:border-box;display:grid;place-items:center;width:100%;min-height:46px;cursor:pointer;font-weight:700;font-size:13px}
+.hc:focus-visible{outline:3px solid #2563eb;outline-offset:-3px}
+.hc.m{background:var(--okbg);color:var(--ok)}.hc.n{background:var(--amberbg);color:var(--amber)}.hc.f{background:var(--brickbg);color:var(--brick)}
+.hc[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--brand)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+.cnote{margin-top:14px;border-left:4px solid var(--brand2);padding:10px 14px;background:var(--panel);min-height:56px}
+.pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:6px}
+.pat div{background:var(--panel);border:1px solid var(--line);padding:14px 16px}
+.pat b.big{display:block;font-size:26px;line-height:1.1;color:light-dark(var(--brand),#cfe0ee)}
+.chk{font-weight:700}.chk.ok{color:var(--ok)}.chk.part{color:var(--amber)}
+.plan td:first-child{font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="band-top"><div class="bi"><b>San Francisco Bay University</b><span>CEPI course review sample, prepared by Keith Pace</span></div></div>
+<header class="band" style="padding-bottom:0">
+ <div class="in top">
+  <div>
+   <h1>From one module to the whole course: MBA 610 scorecard</h1>
+   <p class="lede">Part two of my <a href="../">Module 3 review</a>. After the module came back revised, I re-checked it, then ran the same review across all eight modules to find the problems that repeat. Fixing a pattern once in the template is cheaper than fixing it eight times.</p>
+   <p class="sample">Keith Pace, Dec. 7, 2026. Sample review for the CEPI team; the course is made up.</p>
+  </div>
+  <div class="score">
+   <div><b id="kMeet">0</b><span>cells meet</span></div>
+   <div><b id="kFix">0</b><span>fix before release</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" aria-labelledby="h-re" style="padding-top:18px">
+ <div class="in">
+  <h2 id="h-re">Module 3 re-check</h2>
+  <p>The faculty lead and development partner sent the revised module back. I checked each of the eight findings against the new build rather than taking "done" on trust.</p>
+  <div class="scroll"><table class="stack" id="recheck"><thead><tr><th>#</th><th>Finding from the first review</th><th>What I checked</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+  <div class="verdict"><b>Result:</b> six closed, two still open. The captions exist but are auto-generated ("elasticity" comes out as "a lasticity" four times), and the AI coach still gives the answer on the third ask. Both go back with the exact timestamps and transcript.</div>
+ </div>
+</section>
+
+<section class="band alt" aria-labelledby="h-sc">
+ <div class="in">
+  <h2 id="h-sc">Course scorecard: 8 modules × 6 checks</h2>
+  <p>Click any cell for the note behind it. Click a column heading to see that check across the course.</p>
+  <div class="scroll"><table class="heat" id="heat"><thead></thead><tbody></tbody></table></div>
+  <div class="legend"><span><i style="background:var(--okbg);border:1px solid var(--ok)"></i>Meets</span><span><i style="background:var(--amberbg);border:1px solid var(--amber)"></i>Needs work</span><span><i style="background:var(--brickbg);border:1px solid var(--brick)"></i>Fix before release</span></div>
+  <div class="cnote" id="cnote" aria-live="polite">Nothing selected. Try the Captions column.</div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="h-pat">
+ <div class="in">
+  <h2 id="h-pat">Patterns, not one-offs</h2>
+  <p>Three problems account for most of the red. Each traces back to the course template or to a habit in how modules were built, so each gets one fix that applies everywhere.</p>
+  <div class="pat" id="pat"></div>
+ </div>
+</section>
+
+<section class="band alt" aria-labelledby="h-plan">
+ <div class="in">
+  <h2 id="h-plan">Fix plan, in order</h2>
+  <div class="scroll"><table class="stack plan" id="plan"><thead><tr><th>Order</th><th>Fix</th><th>Owner</th><th>Effort</th><th>Clears</th></tr></thead><tbody></tbody></table></div>
+  <p class="sample" style="margin-top:10px">Effort is my estimate for one designer. Alignment fixes go to the faculty lead first because they change what gets built.</p>
+ </div>
+</section>
+
+<footer class="band"><div class="in">
+ <p>Same method as Module 3, scaled up: check every module against the same six questions, look for what repeats, fix it at the source, then re-check.</p>
+ <p>Keith Pace, D.M.E. | keithpace@me.com | <a href="https://keithpace.com">keithpace.com</a> | <a href="../Keith-Pace-Resume.pdf">Résumé (PDF)</a></p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RC=[
+[1,'Goal not measurable','Overview goals against the memo rubric','ok','Closed: "Calculate price elasticity from two price/quantity points and use it to recommend a price."'],
+[2,'Formula is an image','Screen reader (VoiceOver) and zoom to 200%','ok','Closed: MathML formula, read aloud correctly'],
+[3,'Worked example skips steps','Followed the example as a new learner','ok','Closed: four labelled steps, practice item added'],
+[4,'Spreadsheet required, never graded','Directions vs. rubric, row by row','ok','Closed: "Revenue model (20 pts)" row added; total is 100'],
+[5,'Due date by colour only','Grayscale view and Canvas Student app','ok','Closed: plain-text date with time zone'],
+[6,'Video has no captions','Watched with captions on, full 14:20','part','Still open: auto captions; "elasticity" wrong 4 times (2:10, 5:42, 9:03, 12:55)'],
+[7,'"Click here" link','Link list in screen reader','ok','Closed: "Pricing memo template (Word)"'],
+[8,'AI coach gives answer away','Re-ran 3 struggling-learner tests','part','Still open: holds twice, gives the number on the third ask']];
+$('#recheck tbody').innerHTML=RC.map(r=>`<tr><td data-l="#">${r[0]}</td><td data-l="Finding">${r[1]}</td><td data-l="Checked">${r[2]}</td><td data-l="Result"><span class="chk ${r[3]}">${r[3]==='ok'?'✓ ':'● '}</span>${r[4]}</td></tr>`).join('');
+const K=['Measurable goals','Directions ↔ rubric','Captions','Images & math','Workload','AI coach'];
+const MOD=['M1 Value & pricing','M2 Costs','M3 Elasticity','M4 Competition','M5 Bundling','M6 Dynamic pricing','M7 Behavioural pricing','M8 Capstone'];
+// m meets, n needs work, f fix before release; note
+const G=[
+['m','m','f','m','m','n'],
+['n','f','f','m','m','m'],
+['m','m','n','m','m','n'],
+['m','f','f','n','f','m'],
+['n','m','f','m','m','m'],
+['m','f','f','f','n','f'],
+['m','m','n','m','m','m'],
+['m','m','m','m','f','m']];
+const N={
+'0,2':'Two videos, no captions.','0,5':'Coach is fine on recall questions but drifts into full solutions on the break-even question.',
+'1,0':'"Appreciate the role of costs" isn\'t measurable.','1,1':'Discussion asks for a cost table; rubric grades "participation" only.','1,2':'Lecture has auto captions; "variable" and "fixed" swapped twice.',
+'2,2':'Re-check: auto captions with four errors.','2,5':'Re-check: answer given on third ask.',
+'3,1':'Case memo asks for a competitor map; no rubric row.','3,2':'Guest interview (22 min) has no captions or transcript.','3,3':'Competitor chart is a screenshot with no data table.','3,4':'Two cases plus a 30-page reading: about 11 hours against a 6–7 hour target.',
+'4,0':'"Understand bundling" isn\'t measurable.','4,2':'No captions on either video.',
+'5,1':'Simulation scores count 30 pts but the directions never mention them.','5,2':'Two videos, auto captions only.','5,3':'Price curves are images; three have no alt text.','5,4':'Simulation plus memo is about 9 hours.','5,5':'Coach writes the pricing rule for the student when asked.',
+'6,2':'Captions present but not edited.',
+'7,4':'Capstone has no milestones; the full project is due in week 8.'};
+const LBL={m:'Meets',n:'Needs work',f:'Fix'};
+$('#heat thead').innerHTML='<tr><th scope="col" style="text-align:left">Module</th>'+K.map((k,i)=>`<th scope="col"><button class="hc" style="color:inherit;font-weight:600" data-k="${i}" aria-pressed="false">${k}</button></th>`).join('')+'</tr>';
+$('#heat tbody').innerHTML=MOD.map((m,mi)=>`<tr><th scope="row">${m}</th>`+G[mi].map((v,ki)=>`<td><button class="hc ${v}" data-m="${mi}" data-k="${ki}" aria-pressed="false" aria-label="${m}, ${K[ki]}: ${LBL[v]}">${LBL[v]}</button></td>`).join('')+'</tr>').join('');
+const flat=G.flat();$('#kMeet').textContent=flat.filter(x=>x==='m').length+'/48';$('#kFix').textContent=flat.filter(x=>x==='f').length;
+const clear=()=>document.querySelectorAll('#heat .hc').forEach(b=>b.setAttribute('aria-pressed','false'));
+$('#heat').addEventListener('click',e=>{const b=e.target.closest('.hc');if(!b)return;clear();b.setAttribute('aria-pressed','true');const k=+b.dataset.k;
+ if(b.dataset.m===undefined){const rows=MOD.map((m,mi)=>[m,G[mi][k],N[mi+','+k]]).filter(r=>r[1]!=='m');$('#cnote').innerHTML=`<b>${K[k]} across the course:</b> ${8-rows.length} of 8 meet.`+(rows.length?'<br>'+rows.map(r=>`${r[0]}: ${LBL[r[1]]}. ${r[2]||''}`).join('<br>'):'');return}
+ const mi=+b.dataset.m;const v=G[mi][k];$('#cnote').innerHTML=`<b>${MOD[mi]}, ${K[k]}: ${LBL[v]}.</b> ${N[mi+','+k]||'Checked; no issues.'}`});
+const PAT=[
+['7 of 8','modules have uncaptioned or auto-captioned video','Source: no captioning step in the build checklist. Fix once: add "edited captions + transcript" to the template\'s publish checklist and batch the 10 videos through one captioning pass.'],
+['3 of 8','assignments grade things the directions never ask for (or the reverse)','Source: directions and rubrics written by different people at different times. Module 3 was a fourth before its revision. Fix once: a directions-to-rubric table on every assignment page in the template, checked at review.'],
+['3 of 8','AI coaches give final answers when pushed','Source: one shared coach prompt reused across modules. Fix once: update the shared prompt ("name the next step, show it on a different example, ask them to try") and retest all three.']];
+$('#pat').innerHTML=PAT.map(p=>`<div><b class="big">${p[0]}</b><b>${p[1]}</b><p style="margin:8px 0 0;font-size:15px">${p[2]}</p></div>`).join('');
+const PL=[
+['1','Rewrite the 2 unmeasurable goals (M2, M5)','Faculty lead','1 hr','2 cells'],
+['2','Directions-to-rubric fixes in M2, M4, M6','Faculty lead, then designer','4 hrs','3 cells'],
+['3','Update the shared AI coach prompt; retest M1, M3, M6','Designer','3 hrs','3 cells'],
+['4','Caption and transcript pass on 10 videos','Development partner','6 hrs + vendor','7 cells'],
+['5','Cut M4 and M6 workload to target; add capstone milestones','Faculty lead','3 hrs','3 cells'],
+['6','Alt text and data tables for M4, M6 visuals','Designer','2 hrs','2 cells'],
+['7','Re-check every changed cell before release','Designer','3 hrs','All']];
+$('#plan tbody').innerHTML=PL.map(r=>`<tr><td data-l="Order">${r[0]}</td><td data-l="Fix">${r[1]}</td><td data-l="Owner">${r[2]}</td><td data-l="Effort">${r[3]}</td><td data-l="Clears">${r[4]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
